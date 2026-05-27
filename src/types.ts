@@ -41,3 +41,28 @@ export interface AIInsight {
   suggestedFrequency: number; // e.g. 432, 528
   statusLevel: "balanced" | "action-required" | "alert-critical";
 }
+
+export interface ClinicalReport {
+  id: string;
+  date: string; // ISO string YYYY-MM-DD
+  epoch: number;
+  challenges: string[]; // Desafíos conductuales
+  customChallengeNotes?: string;
+  benefits: string[]; // Beneficios percibidos y avances
+  customBenefitNotes?: string;
+  medications: {
+    pregabalina: string;
+    quetiapina: string;
+    litio: {
+      current: string;
+      past: string;
+      notes: string;
+    }
+  };
+  harmReduction: {
+    method: "fumar" | "vaporizar" | "ninguno";
+    frequency: string;
+    customNotes?: string;
+  };
+  doctorNotes?: string; // Resumen ejecutivo generado para psiquiatra
+}

@@ -1,6 +1,6 @@
 {
   "name": "Mejora Neuronal y Terapia Sónica",
-  "description": "Aplicación de apoyo neuronal para el TDAH y la bipolaridad con cuencos tibetanos, frecuencias solfeggio, ejercicios de atención, diario de estado de ánimo y alertas personalizadas.",
+  "description": "Aplicación de apoyo neuronal para el TDAH y la bipolaridad con cuencos tibetanos, frecuencias solfeggio, ejercicios cognitivos, diario de estado de ánimo con registros psiquiátricos, reducción de daños e informes diarios exportables.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

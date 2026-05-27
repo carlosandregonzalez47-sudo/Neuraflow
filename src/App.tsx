@@ -26,6 +26,7 @@ import CognitiveGames from "./components/CognitiveGames";
 import MoodTracker from "./components/MoodTracker";
 import PersonalizedAlerts from "./components/PersonalizedAlerts";
 import AIHelper from "./components/AIHelper";
+import ClinicalReportModule from "./components/ClinicalReportModule";
 
 // Realistic starting history for immediate visual richness
 const INITIAL_LOGS: MoodLog[] = [
@@ -85,7 +86,7 @@ const INITIAL_GAMES: CognitiveRecord[] = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<"ai" | "audio" | "games" | "tracker" | "alerts">("ai");
+  const [activeTab, setActiveTab] = useState<"ai" | "audio" | "games" | "tracker" | "alerts" | "clinical">("ai");
   const [logs, setLogs] = useState<MoodLog[]>(() => {
     const saved = localStorage.getItem("neuro_mood_logs");
     return saved ? JSON.parse(saved) : INITIAL_LOGS;
@@ -267,6 +268,22 @@ export default function App() {
               <span className="text-[10px] opacity-40">•</span>
             </button>
 
+            <button
+              id="sidebar_btn_clinical"
+              onClick={() => setActiveTab("clinical")}
+              className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                activeTab === "clinical" 
+                  ? "bg-slate-800 text-teal-450 border border-teal-500/30 shadow-md font-bold" 
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/40"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <FileCheck className={`w-4 h-4 ${activeTab === "clinical" ? "text-teal-400" : "text-slate-500"}`} /> 
+                <span>Informe Psiquiátrico</span>
+              </span>
+              <span className="text-[10px] bg-teal-500/10 text-teal-300 font-mono font-bold px-1.5 py-0.2 rounded">NUEVO</span>
+            </button>
+
           </div>
         </div>
 
@@ -346,6 +363,14 @@ export default function App() {
             }`}
           >
             Alarmas
+          </button>
+          <button
+            onClick={() => setActiveTab("clinical")}
+            className={`py-1.5 px-3 text-[10px] font-bold rounded-lg shrink-0 transition-all ${
+              activeTab === "clinical" ? "bg-teal-500 text-white" : "bg-slate-800 text-slate-300"
+            }`}
+          >
+            Informe Clínico (Médico)
           </button>
         </nav>
       </header>
@@ -467,6 +492,12 @@ export default function App() {
             {activeTab === "alerts" && (
               <div data-testid="tab-view-alerts" className="animate-fade-in">
                 <PersonalizedAlerts />
+              </div>
+            )}
+
+            {activeTab === "clinical" && (
+              <div data-testid="tab-view-clinical" className="animate-fade-in">
+                <ClinicalReportModule />
               </div>
             )}
 
